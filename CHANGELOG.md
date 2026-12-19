@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Requires `getoutbox/outbox-php` ^0.4. `Outbox::whatsapp()` returns the WhatsApp client: templates, replies, number onboarding and template management.
+- WhatsApp webhooks arrive as `WebhookReceived` (`type()` is for example `whatsapp.message.received`).
+
 ## 0.4.0
 
 - Requires `getoutbox/outbox-php` ^0.3. The `Outbox` facade's message list methods take `stream`.

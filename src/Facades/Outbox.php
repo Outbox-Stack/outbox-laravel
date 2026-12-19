@@ -20,6 +20,7 @@ use Outbox\Client;
  * @method static \Generator<int, array{email: string, reason: string, created_at: string}> iterateSuppressions(?int $limit = null, ?string $after = null)
  * @method static array{email: string} addSuppression(string $email)
  * @method static array{removed: string} removeSuppression(string $email)
+ * @method static \Outbox\WhatsApp whatsapp()
  *
  * @see Client
  */

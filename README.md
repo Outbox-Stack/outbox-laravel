@@ -83,6 +83,19 @@ foreach (Outbox::iterateMessages(status: 'bounced') as $m) { /* … */ }
 Outbox::addSuppression('ada@example.com');
 ```
 
+## WhatsApp
+
+`Outbox::whatsapp()` is the PHP client's WhatsApp namespace. See the [outbox-php README](https://github.com/Outbox-Stack/outbox-php#whatsapp) for every method.
+
+```php
+Outbox::whatsapp()->sendTemplate([
+    'to' => '2348012345678', 'templateName' => 'order_update', 'language' => 'en_US',
+    'optInConfirmed' => true, 'parameters' => ['Ada', '#1042'],
+]);
+```
+
+WhatsApp webhooks (`whatsapp.message.received`, `whatsapp.message.status` and the rest) arrive as `WebhookReceived`. Listen for it and switch on `type()`.
+
 ## Configuration
 
 `php artisan vendor:publish --tag=outbox-config` publishes `config/outbox.php`: `OUTBOX_BASE_URL`, `OUTBOX_TIMEOUT`, `OUTBOX_MAX_RETRIES`, `OUTBOX_WEBHOOK_PATH` and webhook middleware. A mailer entry can carry its own `api_key` to send from another workspace.
