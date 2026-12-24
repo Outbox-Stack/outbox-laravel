@@ -26,6 +26,7 @@ final class WebhookController
         'message.clicked' => Events\MessageClicked::class,
         'contact.subscribed' => Events\ContactSubscribed::class,
         'contact.unsubscribed' => Events\ContactUnsubscribed::class,
+        'email.received' => Events\EmailReceived::class,
     ];
 
     public function __invoke(Request $request, Dispatcher $events, Repository $config): JsonResponse

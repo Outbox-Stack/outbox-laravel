@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- New `EmailReceived` event for `email.received` webhooks: mail arrived on one of your receiving hostnames.
+- Requires `getoutbox/outbox-php` ^0.5.
+
 ## 0.5.0
 
 - Requires `getoutbox/outbox-php` ^0.4. `Outbox::whatsapp()` returns the WhatsApp client: templates, replies, number onboarding and template management.
