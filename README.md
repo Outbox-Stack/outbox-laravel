@@ -67,7 +67,28 @@ Event::listen(function (MessageBounced $event) {
 });
 ```
 
-Events: `MessageSent`, `MessageDelivered`, `MessageBounced` (hard bounce, final), `MessageDeferred` (soft bounce or delay, not final), `MessageSuppressed` (held back and never sent; `data()['reason']` and `data()['description']` say why), `MessageComplained`, `MessageFailed`, `MessageOpened`, `MessageClicked`, `ContactSubscribed`, `ContactUnsubscribed`, plus `WebhookReceived` for every event. Each has `type()`, `data()`, `messageId()`, `email()`, `metadata()` and the raw `payload`. The route has no CSRF or session middleware; requests are authenticated by signature.
+Events: `MessageSent`, `MessageDelivered`, `MessageBounced` (hard bounce, final), `MessageDeferred` (soft bounce or delay, not final), `MessageSuppressed` (held back and never sent; `data()['reason']` and `data()['description']` say why), `MessageComplained`, `MessageFailed`, `MessageOpened`, `MessageClicked`, `ContactSubscribed`, `ContactUnsubscribed`, `EmailReceived`, plus `WebhookReceived` for every event. Each has `type()`, `data()`, `messageId()`, `email()`, `metadata()` and the raw `payload`. The route has no CSRF or session middleware; requests are authenticated by signature.
+
+### Incoming email
+
+`EmailReceived` carries the mail that arrived on your receiving hostname. Give each conversation its own reply address (such as `r-abc123@reply.example.com`) and read the token back from `to`. The package verifies the signature before it dispatches the event.
+
+```php
+use Illuminate\Support\Str;
+use Outbox\Laravel\Events\EmailReceived;
+
+Event::listen(function (EmailReceived $event) {
+    $mail = $event->data();
+    // Never answer an auto-reply or a bounce, or two systems can mail each other forever.
+    if ($mail['auto_reply']['detected']) {
+        return;
+    }
+    $token = Str::before($mail['to'][0] ?? '', '@');
+    Ticket::where('reply_token', $token)->first()?->addReply($mail['from']['address'], $mail['text']);
+});
+```
+
+Anyone can write to your hostname, so only act on a token you know. `$mail['html']` is exactly what the sender wrote: sanitize it before you show it. An event can be larger than 512 KB, so keep your server's request size limit above that.
 
 ## Using the API directly
 
